@@ -3,12 +3,12 @@ class Solution:
         n = len(nums)
         k %= n
 
-        def reverse(left: int, right: int) -> None:
+        def reverse_range(left: int, right: int) -> None:
             while left < right:
                 nums[left], nums[right] = nums[right], nums[left]
                 left += 1
                 right -= 1
 
-        reverse(0, n - 1)  # 1. Reverse whole array: [7, 6, 5, 4, 3, 2, 1]
-        reverse(0, k - 1)  # 2. Reverse first k:     [5, 6, 7, 4, 3, 2, 1]
-        reverse(k, n - 1)  # 3. Reverse the rest:    [5, 6, 7, 1, 2, 3, 4]
+        nums.reverse()               # Built-in O(1) space full reversal
+        reverse_range(0, k - 1)      # Custom O(1) space sub-range reversal
+        reverse_range(k, n - 1)      # Custom O(1) space sub-range reversal
