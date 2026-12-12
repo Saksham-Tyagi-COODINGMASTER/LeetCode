@@ -2,13 +2,23 @@ class Solution:
     def rotate(self, nums: list[int], k: int) -> None:
         n = len(nums)
         k %= n
+        if k == 0:
+            return
 
-        def reverse_range(left: int, right: int) -> None:
-            while left < right:
-                nums[left], nums[right] = nums[right], nums[left]
-                left += 1
-                right -= 1
+        count = 0  # Tracks total elements moved
+        start = 0
 
-        nums.reverse()               # Built-in O(1) space full reversal
-        reverse_range(0, k - 1)      # Custom O(1) space sub-range reversal
-        reverse_range(k, n - 1)      # Custom O(1) space sub-range reversal
+        while count < n:
+            current = start
+            prev_val = nums[start]
+
+            while True:
+                next_idx = (current + k) % n
+                nums[next_idx], prev_val = prev_val, nums[next_idx]
+                current = next_idx
+                count += 1
+
+                if start == current:  # Cycle closed
+                    break
+
+            start += 1
