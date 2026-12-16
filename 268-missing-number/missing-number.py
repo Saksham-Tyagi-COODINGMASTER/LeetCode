@@ -2,5 +2,7 @@ from typing import List
 
 class Solution:
     def missingNumber(self, nums: List[int]) -> int:
-        n = len(nums)
-        return n * (n + 1) // 2 - sum(nums)
+       xor_sum = len(nums)
+       for i, num in enumerate(nums):
+            xor_sum ^= i ^ num
+       return xor_sum
